@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "用你選擇的麥克風收音，進行轉錄和錄音。使用雲端轉錄時，聲音會傳送到你設定的服務。";
+"NSAudioCaptureUsageDescription" = "擷取這台電腦播放的聲音，進行轉錄和錄音。使用雲端轉錄時，聲音會傳送到你設定的服務。";

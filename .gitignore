@@ -1,0 +1,12 @@
+/target/
+.DS_Store
+.env
+.env.local
+
+# Local notes, autosave files and exports
+/practice.cue.json
+*.cue.recordings/
+/Cue-[0-9]*-image-*.png
+/Cue-[0-9]*.cue.json
+/Cue-[0-9]*.md
+/Cue-[0-9]*-canvas.svg

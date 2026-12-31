@@ -1,0 +1,59 @@
+[package]
+name = "cue-notes"
+version = "0.6.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+chrono = "0.4"
+cpal = "=0.18.2"
+directories = "6"
+ferrous-opencc = "0.4"
+futures-util = "0.3"
+gpui = { version = "=0.2.2", optional = true }
+gpui-component = { version = "=0.5.1", optional = true }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "tiff"] }
+reqwest = { package = "zed-reqwest", version = "0.12.15-zed", default-features = false, features = ["json", "multipart", "stream", "rustls-tls"] }
+markdown = "1"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+sha2 = "0.10"
+sys-locale = "0.3"
+sherpa-onnx = { version = "=2.0.4", optional = true }
+tempfile = { version = "3", optional = true }
+tokio = { version = "1", features = ["rt", "net", "fs", "io-util", "time", "macros", "sync", "process"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+tokio-util = { version = "0.7", features = ["io"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+unicode-segmentation = "1"
+url = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { version = "0.6", optional = true }
+objc2-avf-audio = { version = "0.3.2", optional = true, default-features = false, features = ["std", "AVAudioPlayer"] }
+objc2-foundation = { version = "0.3.2", optional = true, default-features = false, features = ["std", "NSError", "NSFileManager", "NSString", "NSURL"] }
+
+[dev-dependencies]
+http = "1"
+http-body-util = "0.1"
+tempfile = "3"
+tokio = { version = "1", features = ["io-util", "test-util"] }
+
+[profile.dev]
+debug = 0
+
+[patch.crates-io]
+xattr = { path = "vendor/xattr" }
+
+[features]
+default = ["desktop"]
+desktop = ["dep:gpui", "dep:gpui-component", "dep:tempfile", "dep:objc2", "dep:objc2-avf-audio", "dep:objc2-foundation", "local-asr"]
+# The model that transcribes on this computer. Links the prebuilt sherpa-onnx library.
+local-asr = ["dep:sherpa-onnx"]
+ui-tests = ["desktop", "gpui/test-support"]
+
+[[bin]]
+name = "cue-notes"
+path = "src/main.rs"
+required-features = ["desktop"]

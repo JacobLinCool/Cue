@@ -1,0 +1,162 @@
+
+* why ema no collapse | The target encoder is an exponential moving average of the context encoder.
+  now ['Why does using an EMA prevent the model from collapsing?', "What happens if we don't use an EMA for the target encoder?", 'Does the EMA smooth out the gradients enough to avoid collapse?']
+  new ['Why does using an exponential moving average prevent the target encoder from collapsing?', "What would happen if we didn't use an EMA for the target encoder?", 'Does the EMA specifically solve the gradient stopping issue?']
+
+* 2M enough? | For training we collected two million video clips from the web.
+  now ['Is two million clips enough for training?', 'Would we need more data to improve accuracy?', 'Are there any duplicates in the two million clips?']
+  new ['Is two million clips enough for training?', 'Would more data improve the results significantly?', 'Are there any risks to using such a large dataset?']
+
+* grass texture example good | So it doesn't waste capacity on details like the exact texture of grass.
+  now ['Is the grass texture example considered a good use case?', 'Does this mean we should skip other visual details?', 'How does this trade-off affect the overall quality?']
+  new ['Is the grass texture example a good way to explain the efficiency gain?', 'Does using the grass texture example make the concept of latent space easier to understand?', 'Should we include more visual examples like grass texture in the presentation?']
+
+* cost?? | Training took five days on sixty four A100s.
+  now ['What was the total cost of running that training?', 'Did the price include the electricity for the A100s?', 'How much did the six-day training session cost in total?']
+  new ['What was the total cost of running that training?', 'Did the team budget enough for sixty-four A100s?', 'How much did the five days of training actually cost?']
+
+* robot 怎麼用 | Next year we want to add actions, so that a robot can plan with it.
+  now ['機器人會怎麼使用這些動作功能？', '機器人需要具備哪些能力才能進行規劃？', '這些動作功能會如何改變機器人的運作方式？']
+  new ['機器人會用這個模型來規劃動作嗎？', '這個模型如何幫助機器人理解並執行任務？', '未來機器人會如何結合這個模型來自主決策？']
+
+* why stopgrad | We stop the gradient on the target side.
+  now ['Why do we stop the gradient on the target side?', "What happens if we don't stop the gradient there?", 'Is stopping the gradient necessary for this specific model?']
+  new ['Why do we stop the gradient on the target side?', "What happens if we don't stop the gradient on the target side?", 'Does stopping the gradient help the robot plan better?']
+
+* fps 太低? | Each clip is sixteen frames sampled at four frames per second.
+  now ['十六幀的樣本率真的只有四幀每秒嗎？', '這個幀率對於影片流暢度夠不夠？', '為什麼要選定四幀每秒作為標準？']
+  new ['為什麼每段影片只採樣四幀每秒的幀數？', '四幀每秒的採樣頻率夠不夠快？', '如果提高幀數會帶來什麼好處？']
+
+* finetune result? | On Something-Something we get seventy two percent with a frozen backbone.  [d1 WRONG: Training took five days on sixty four A100s.]
+  now ["Did the fine-tuning actually improve the model's performance?", 'How much did the results change after five days of training?', 'Is the current fine-tuned version ready for production?']
+  new ['Did you fine-tune the model after the five days of training?', 'What are the results of the fine-tuning phase?', 'How does fine-tuning affect the performance on the Something-Something dataset?']
+
+* 量化 準確度掉多少 | 然後語音辨識的模型有先做過 int8 的量化。
+  now ['量化成 int8 後，準確度會下降多少？', '這個準確度的損失在可接受範圍內嗎？', '有沒有辦法在保持準確度的同時進行量化？']
+  new ['Int8 量化會讓辨識準確度下降多少？', '有做過驗證，量化後的準確度還滿嗎？', '如果準確度掉太多，會不會影響使用者體驗？']
+
+* 離線也可以？ | 它整個系統是跑在邊緣裝置上面，不需要連網。
+  now ['如果斷網了，系統還能正常運作嗎？', '離線模式下，資料更新會發生什麼事？', '完全不需要連網，這跟雲端版本有什麼不同？']
+  new ['這副眼鏡真的可以完全離線使用嗎？', '如果斷了網路，字幕還能正常顯示嗎？', '離線模式下，語音辨識的準確度會變差嗎？']
+
+* 太重怎麼解 | 他們最常反映的問題是鏡框太重。
+  now ['鏡框太重可以怎麼解決？', '有沒有更輕的材質可以替代？', '調整結構能減輕重量嗎？']
+  new ['鏡框太重具體是指多重的重量？', '使用者反映的「重」是主觀感覺還是客觀數據？', '未來版本會如何減輕鏡框的重量？']
+
+* what about taiwanese | 目前支援中文跟英文，台語還在做。
+  now ['Is Taiwanese language support coming soon?', 'Will the Taiwanese version be added to the current list?', 'What is the current status of the Taiwanese translation?']
+  new ['Is Taiwanese language support coming in the next update?', 'Will the Taiwanese dialect be added before mass production?', 'Are there plans to support more regional dialects soon?']
+
+* 40ms 怎麼量的 | 從講話到字幕出現的 latency 大概是四十毫秒。
+  now ['是用什麼工具或方法測出這四十毫秒的？', '這個時間是包含所有處理步驟的總和嗎？', '如果字幕出現更慢，會造成什麼問題？']
+  new ['40 毫秒的延遲是怎麼測出來的？', '這個延遲數據是在什麼測試環境下得到的？', '使用者實際感受到的延遲和 40 毫秒有落差嗎？']
+
+* n=12 夠嗎 | 我們找了十二位聽障的使用者來試用。
+  now ['十二位聽障使用者樣本夠嗎？', '樣本數是否足以代表整體聽障族群？', '需要更多使用者才能確保結果有效嗎？']
+  new ['十二位聽障使用者樣本夠不夠？', '如果要做正式發表，樣本數需要增加到多少？', '這十二位使用者的背景差異大不大？']
+
+* 續航 | 電池可以連續用大約三個小時。
+  now ['這個三小時的續航時間是怎麼測的？', '在什麼使用情境下能達到三個小時？', '實際使用中電池真的能撐到三小時嗎？']
+  new ['三個小時的續航時間是怎麼測的？', '如果連續看字幕，電池真的能撐到三個小時嗎？', '如果要更長時間使用，需要換電池嗎？']
+
+* 多少錢 什麼時候買得到 | 預計明年第二季會開始小量生產。
+  now ['預計什麼時候能買到？', '小量生產時價格會是多少？', '什麼時候會開始正式販售？']
+  new ['小量生產的數量大概是多少？', '預計什麼時候能買得到？', '價格會比現在便宜嗎？']
+
+* 吵的地方可以用嗎 | 麥克風收到聲音以後會先做降噪。
+  now ['在很吵的地方還能用嗎？', '降噪功能在嘈雜環境下還有效嗎？', '如果背景噪音很大，麥克風還能正常收音嗎？']
+  new ['在很吵的地方，降噪功能還有效嗎？', '如果環境噪音很大，字幕還能準確出現嗎？', '使用者在嘈雜環境下使用時，體驗會差很多嗎？']
+
+* iOS? | We logged screen time for four weeks on Android phones only.
+  now ['Did you test the same screen time metrics on iOS devices?', 'Will the results be different if we include iPhones?', 'Is the data valid for non-Android users?']
+  new ['Did we test this on iPhones as well?', 'Why did we only use Android phones for the study?', 'Will the results apply to iOS users too?']
+
+* wears off, habituation? | Interestingly, the effect of the delay faded after the third week.
+  now ['Does the effect of the delay actually wear off over time?', 'Could this be a case of habituation?', 'Is the fading effect consistent across all users?']
+  new ['Does the effectiveness of the delay strategy fade over time?', 'Could this be a case of habituation where users get used to the friction?', 'Why did the impact disappear after just three weeks?']
+
+* 10s how chosen | The second group had to wait ten seconds before the app opened.
+  now ['Why was exactly ten seconds chosen for the wait time?', 'Is the ten-second delay based on user testing data?', 'Could a shorter wait time improve the user experience?']
+  new ['Why was ten seconds specifically chosen as the delay?', 'Was there a reason to test other durations like five or fifteen seconds?', 'Did the team consider user frustration when selecting this time limit?']
+
+* displacement to ipad | Many participants said they simply switched to another device.
+  now ['Did they switch to an iPad specifically?', 'How many people moved to an iPad instead?', 'Is the iPad the only device they switched to?']
+  new ['Did the participants switch to an iPad instead of their Android phone?', 'Was the iPad the only alternative device they used?', 'How many people specifically mentioned switching to an iPad?']
+
+* 為什麼提醒沒用 | The reminder had no significant effect.
+  now ['為什麼這個提醒沒有產生顯著效果？', '提醒的時機或內容是否不夠吸引人？', '使用者是否忽略了這個提醒？']
+  new ['為什麼提醒使用者後，他們還是會繼續滑手機？', '是不是因為提醒不夠明顯或出現在不該出現的時候？', '有沒有可能是因為大家只是換了手機，而不是真的被提醒說服了？']
+
+* effect size | The delay group cut their use by about twenty percent.  [d1 WRONG: The reminder had no significant effect.]
+  now ['What was the actual effect size of the reminder?', 'Was the effect size too small to be meaningful?', 'How did the effect size compare to the other groups?']
+  new ['How large was the effect size for the reminder group?', 'Is the lack of effect statistically significant?', 'What is the magnitude of the difference compared to the delay group?']
+
+* control 沒有 placebo | The control group saw nothing.
+  now ['控制組真的完全沒有收到安慰劑嗎？', '如果控制組什麼都沒有，他們會知道自己在控制組嗎？', '為什麼控制組沒有給予任何形式的安慰劑？']
+  new ['控制組真的完全沒有給任何提示或干擾嗎？', '如果控制組完全無作為，是否會造成參與者的不公平感？', '研究結果是否因為缺乏安慰劑組而受到影響？']
+
+* beta schedule 多長 | KL 前面的 beta 我們是從零慢慢加上去的。
+  now ['這個 beta 階段預計要持續多久？', '我們打算在多久內完成所有功能的 rollout？', '從零開始加載 beta 功能需要多長時間？']
+  new ['beta 參數是加到多少才停止的？', '這個漸增過程大概持續了多久？', '最後 beta 設成多少時效果最好？']
+
+* posterior collapse | 如果一開始就設成一，latent 會整個塌掉。
+  now ['What happens to the model if the prior is set too high?', 'Why does a high prior cause posterior collapse?', 'How does the prior influence the latent space distribution?']
+  new ['What happens to the latent space if the beta is set to one from the start?', 'Why does setting beta to one initially cause posterior collapse?', 'How does the gradual increase of beta prevent latent collapse?']
+
+* 錯誤率還是高 | 我們的 CER 從十八降到十一。  [d1 WRONG: 但是在有背景音樂的時候還是會錯很多。]
+  now ['有背景音樂時，錯誤率真的這麼高嗎？', '背景音樂的音量大小會影響錯誤率嗎？', '我們該在沒有背景音樂的環境下測試嗎？']
+  new ['即使 CER 降到十一，背景音樂下錯誤率真的這麼高嗎？', '為什麼背景音樂會讓模型表現這麼差？', '我們有針對背景音樂的數據集來訓練嗎？']
+
+* kappa? | 標註是請三位老師做的，不一致的地方用投票決定。  [d1 WRONG: 程式碼跟模型下個月會放到 GitHub 上。]
+  now ["Is 'kappa' the name of the model being released?", "Will the code for 'kappa' be included in the GitHub release?", "Does 'kappa' refer to a specific version or branch of the code?"]
+  new ['Is the KL coefficient (beta) the same as kappa?', 'Does the beta parameter control the KL divergence loss?', "What is the relationship between the beta value and the model's latent space stability?"]
+
+* noise robustness | 但是在有背景音樂的時候還是會錯很多。
+  now ['How does background music affect recognition accuracy?', 'Is the system robust enough to handle noisy environments?', 'What specific types of background music cause the most errors?']
+  new ['How does the model perform when there is background noise?', 'What specific types of background noise cause the most errors?', 'Are there plans to improve robustness against background music?']
+
+* open source 嗎 | 程式碼跟模型下個月會放到 GitHub 上。
+  now ['程式碼會完全公開嗎？', '模型權重也會一起開放嗎？', '開放給誰使用呢？']
+  new ['程式碼和模型下個月會公開嗎？', '除了 GitHub，還會放在其他平台嗎？', '開放給所有人使用還是有授權限制？']
+
+* decoder 為什麼這麼小 | Decoder 是用很淺的三層 CNN。
+  now ['為什麼解碼器只用了這麼淺的三層 CNN？', '這麼小的解碼器會導致輸出品質不夠嗎？', '是不是因為數據量不大所以不需要太深的結構？']
+  new ['為什麼 Decoder 只用了很淺的三層 CNN？', '如果加深層數會有什麼好處或壞處？', '淺層結構對這個任務來說夠用嗎？']
+
+* 客語腔調有分嗎 | 資料集是我們自己錄的，總共四百個小時的客語。
+  now ['資料集裡的客語腔調有區分不同地區嗎？', '錄製時是否包含了不同年齡層的腔調？', '資料集中有沒有標註說話者的方言差異？']
+  new ['資料集裡的客語腔調有區分不同地區嗎？', '標註老師在處理不同腔調時有遇到困難嗎？', '模型是否會混淆不同腔調的客語？']
+
+SEEDS now beta schedule 多長 cantonese: 0 / 6
+    這個 beta 階段預計要持續多久？
+    這個 beta 階段預計要持續多久？
+    這個 beta 階段預計要持續多久？
+    這個 beta 階段預計要持續多久？
+    這個 beta 階段預計要持續多久？
+    這個 beta 階段預計要持續多久？
+
+SEEDS now 客語腔調有分嗎 cantonese: 0 / 6
+    資料集裡的客語腔調有區分不同地區嗎？
+    資料集裡的客語腔調有區分不同地區嗎？
+    資料集裡的客語腔調有區分不同地區嗎？
+    資料集裡的客語腔調有區分不同地區嗎？
+    資料集裡的客語腔調有區分不同地區嗎？
+    資料集裡的客語腔調有區分不同地區嗎？
+
+SEEDS new beta schedule 多長 cantonese: 0 / 6
+    beta 參數是從零加到一需要多久？
+    beta 參數是加到多少才停止的？
+    beta 參數是加到多少才停止的？
+    beta 參數是從零加到一需要多久？
+    beta 參數加到多少才會停止？
+    beta 參數是加到多少才停止的？
+
+SEEDS new 客語腔調有分嗎 cantonese: 0 / 6
+    資料集裡的客語腔調有區分不同地區嗎？
+    資料集裡的客語腔調有區分不同地區嗎？
+    資料集裡的客語腔調有區分不同地區嗎？
+    資料集裡的客語腔調有區分不同地區嗎？
+    資料集裡的客語腔調有區分不同地區嗎？
+    客語資料集裡有沒有區分不同腔調？
+now median 1.04 max 1.40
+new median 1.22 max 1.52

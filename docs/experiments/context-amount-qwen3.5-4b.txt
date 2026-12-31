@@ -1,0 +1,217 @@
+##### qwen4
+== beta | 1 sentence
+    ['這個 beta 階段預計要持續多久？', '我們打算在多久內完成所有功能的 rollout？', '從零開始加載 beta 功能需要多長時間？']
+    ['這個 beta 階段預計要持續多久？', '加載速度會一直維持到完全上線嗎？', '什麼時候會結束這個 gradual rollout？']
+    ['這個 beta 階段預計要持續多久？', '我們打算在多久內完成所有功能的 rollout？', '從零開始加載 beta 功能需要多長時間？']
+    ['這個 beta 階段預計要持續多久？', '加載速度會一直維持到完全上線嗎？', '什麼時候會結束這個 gradual rollout？']
+    ['這個 beta 階段預計要持續多久？', '我們打算在多久內完成所有功能的 rollout？', '從零開始加載 beta 功能需要多長時間？']
+== beta | 3 sentences
+    ['beta 是慢慢加上去的，具體要加多久？', 'beta 從零開始，最後會加到多少？', 'beta 的調整過程對模型收斂有幫助嗎？']
+    ['beta 是慢慢加上去的，具體加到多少會停止？', '這個漸增過程大概需要跑多久或多少個 epoch？', '如果 beta 加得太快會發生什麼問題？']
+    ['beta 是從零加到一需要多久？', '這個漸增過程大概持續了多少個 epoch？', '如果 beta 增加得太快會發生什麼事？']
+    ['beta 是慢慢加上去的，具體加到多少為止？', '這個 gradual 的過程大概持續了多久？', 'beta 最終會設定成什麼數值？']
+    ['beta 是慢慢加上去的，具體加到多少會停止？', '這個慢慢加上的過程大概需要多久？', 'beta 從零開始增加，最終會達到什麼數值？']
+== beta | 10 sentences
+    ['beta 係從零加到一，總共加咗幾長時間？', '係幾多個 epoch 或者幾多個步驟之後 beta 先達到一？', 'beta 係幾快加到一？']
+    ['beta 係從零加到一，加到幾時會停？', 'beta 係幾多時間慢慢加上去？', 'beta 係幾多時間加到一？']
+    ['beta 參數是從零加到一，這個過程持續了多久？', '在 beta 增加期間，模型表現有明顯變化嗎？', '整個訓練過程中，beta 的調整策略是什麼？']
+    ['beta 係從零加到一，加到幾時會停？', 'beta 係幾多時間慢慢加上去？', 'beta 係幾多時間加到一？']
+    ['beta 係從零加到一，總共加咗幾長時間？', '係幾多個 epoch 之後 beta 先達到一？', 'beta 係幾快加到一？']
+== beta | 10 + marked
+    ['beta 係慢慢加到幾多先停？', '係幾多時間範圍內慢慢加 beta？', '係幾多個 epoch 慢慢加 beta？']
+    ['beta 係慢慢加到幾多先停？', '係幾多時間範圍內慢慢加呢個 beta？', '加到 beta 等於一就停定定咩？']
+    ['beta 參數是加到多少才停止的？', '這個漸增過程持續了多久？', '最後 beta 的數值設成多少？']
+    ['beta 係慢慢加到幾多先停？', '加 beta 的過程大概要幾久？', '係幾多時間後 beta 會達到最大值？']
+    ['beta 係慢慢加到幾多先停？', '係幾多時間範圍內慢慢加 beta？', 'beta 係幾快加到目標值？']
+
+* why ema no collapse | about: The target encoder is an exponential moving average of the context encoder.
+  1 sentence   0.69s ['Why does using an EMA prevent the model from collapsing?', "What happens if we don't use an EMA for the target encoder?", 'Does the EMA smooth out the gradients enough to avoid collapse?']
+  3 sentences  0.77s ['Why does stopping the gradient on the target side prevent the EMA from collapsing?', "What happens if we don't stop the gradient on the target encoder?", 'Does the EMA target always converge to the context encoder without gradient stopping?']
+  10 sentences 0.75s ['Why does the exponential moving average prevent the model from collapsing?', 'How does stopping gradients on the target side stabilize training?', "What would happen if we didn't use the EMA for the target encoder?"]
+  10 + marked  0.75s ['Why does using an exponential moving average prevent the target encoder from collapsing?', "What would happen if we didn't use the EMA for the target encoder?", 'Does the EMA specifically solve the gradient stopping issue?']
+
+* 2M enough? | about: For training we collected two million video clips from the web.
+  1 sentence   0.55s ['Is two million clips enough for training?', 'Would we need more data to improve accuracy?', 'Are there any duplicates in the two million clips?']
+  3 sentences  0.55s ['Is 2 million clips sufficient for training?', 'Could we achieve better results with more data?', 'Does the current dataset size limit model performance?']
+  10 sentences 0.67s ['Is two million clips enough to train the model effectively?', 'Would collecting more data improve the results significantly?', 'Are the current data collection methods sufficient for future action tasks?']
+  10 + marked  0.58s ['Is two million clips enough for training?', 'Would adding more data improve the results?', 'Are there any other datasets we should consider?']
+
+* grass texture example good | about: So it doesn't waste capacity on details like the exact texture of grass.
+  1 sentence   0.60s ['Is the grass texture example considered a good use case?', 'Does this mean we should skip other visual details?', 'How does this trade-off affect the overall quality?']
+  3 sentences  0.66s ['Is the grass texture example a good illustration of the concept?', 'Does this efficiency trade-off apply to other textures too?', 'Would the model perform better if it knew the exact texture?']
+  10 sentences 0.72s ['Is the grass texture example a good illustration of the method?', 'Does the example clearly show how latent space saves capacity?', 'Would the same logic apply to other textures like skin or metal?']
+  10 + marked  0.77s ['Is the grass texture example a good way to explain the concept?', 'Does using a simple example like grass texture make the idea clearer?', 'Should we include more visual examples like grass texture in the presentation?']
+
+* cost?? | about: Training took five days on sixty four A100s.
+  1 sentence   0.68s ['What was the total cost of running that training?', 'Did the price include the electricity for the A100s?', 'How much did the six-day training session cost in total?']
+  3 sentences  0.63s ['How much did it cost to run that training?', 'Is the cost of the A100s the main factor?', 'Would using fewer GPUs reduce the cost significantly?']
+  10 sentences 0.69s ['How much did the training cost?', 'Did the cost include the hardware rental for the A100s?', 'Is the cost per video clip or per model iteration?']
+  10 + marked  0.64s ['What was the total cost of running that training?', 'Did the six GPUs cost more than expected?', 'How much did the electricity for those five days cost?']
+
+* robot 怎麼用 | about: Next year we want to add actions, so that a robot can plan with it.
+  1 sentence   0.59s ['機器人會怎麼使用這些動作功能？', '機器人需要具備哪些能力才能進行規劃？', '這些動作功能會如何改變機器人的運作方式？']
+  3 sentences  0.65s ['機器人會怎麼利用這個模型來規劃動作？', '明年加入動作後，機器人能自主執行任務嗎？', '這個模型如何幫助機器人理解複雜的動作序列？']
+  10 sentences 0.61s ['這個模型如何讓機器人進行規劃？', '機器人需要什麼樣的輸入才能使用這個模型？', '下一步要讓機器人學會什麼動作？']
+  10 + marked  0.70s ['機器人會用這個模型來規劃動作嗎？', '加入動作後，機器人能自主執行任務嗎？', '這個模型如何幫助機器人理解並執行複雜動作？']
+
+* why stopgrad | about: We stop the gradient on the target side.
+  1 sentence   0.63s ['Why do we stop the gradient on the target side?', "What happens if we don't stop the gradient there?", 'Is stopping the gradient necessary for this specific model?']
+  3 sentences  0.59s ['Why do we stop the gradient on the target side?', "What happens if we don't stop the gradient?", 'Does stopping the gradient help with training stability?']
+  10 sentences 0.74s ['Why do we stop the gradient on the target encoder?', 'Does stopping the gradient prevent the target from overfitting?', "What would happen if we didn't stop the gradient on the target side?"]
+  10 + marked  0.75s ['Why do we stop the gradient on the target side?', "What happens if we don't stop the gradient on the target side?", 'Does stopping the gradient prevent the target encoder from overfitting?']
+
+* fps 太低? | about: Each clip is sixteen frames sampled at four frames per second.
+  1 sentence   0.73s ['十六幀的樣本率真的只有四幀每秒嗎？', '這個幀率對於影片流暢度夠不夠？', '為什麼要選定四幀每秒作為標準？']
+  3 sentences  0.70s ['每幀的幀率真的只有四幀嗎？', '為什麼要從網路收集這麼多影片片段？', '四幀每秒的採樣率夠不夠訓練模型？']
+  10 sentences 0.70s ['為什麼只採集每秒四幀的影像？', '提高幀率會顯著提升效果嗎？', '四幀的採集頻率夠不夠用？']
+  10 + marked  0.79s ['為什麼每段影片只採樣四幀每秒的幀數？', '四幀每秒的採樣率夠不夠訓練模型？', '如果提高幀數會帶來什麼好處？']
+
+* finetune result? | about: On Something-Something we get seventy two percent with a frozen backbone.
+  1 sentence   0.70s ['Does the frozen backbone result come from a fine-tuning process?', 'Is seventy two percent the final accuracy after fine-tuning?', 'What specific fine-tuning steps were used to achieve this result?']
+  3 sentences  0.80s ['Did we fine-tune the model to get those seventy-two percent results?', 'Is the seventy-two percent score from the frozen backbone or the fine-tuned version?', 'Will adding actions next year require a new fine-tuning process?']
+  10 sentences 0.73s ['What is the fine-tuning result on the Something-Something dataset?', 'Did the frozen backbone affect the fine-tuning performance?', 'How does the fine-tuning result compare to previous versions?']
+  10 + marked  0.70s ['What is the accuracy when fine-tuning the backbone?', 'Does fine-tuning improve the seventy-two percent result?', "How does fine-tuning affect the robot's planning capabilities?"]
+
+* 量化 準確度掉多少 | about: 然後語音辨識的模型有先做過 int8 的量化。
+  1 sentence   0.68s ['量化成 int8 後，準確度會下降多少？', '這個準確度的損失在可接受範圍內嗎？', '有沒有辦法在保持準確度的同時進行量化？']
+  3 sentences  0.71s ['語音辨識的準確度因為量化會下降多少？', '降噪和量化對最終的字幕品質有什麼影響？', '四十毫秒的延遲在量化後有變差嗎？']
+  10 sentences 0.74s ['語音辨識的準確度因為量化掉了多少？', '做 int8 量化後，錯誤率有沒有明顯增加？', '這個量化程度對聽障使用者的體驗影響大嗎？']
+  10 + marked  0.70s ['int8 量化會讓辨識準確度下降多少？', '準確度下降多少還算可以接受？', '有沒有辦法在保持低準確度損失的同時提升速度？']
+
+* 離線也可以？ | about: 它整個系統是跑在邊緣裝置上面，不需要連網。
+  1 sentence   0.68s ['如果斷網了，系統還能正常運作嗎？', '離線模式下，資料更新會發生什麼事？', '完全不需要連網，這跟雲端版本有什麼不同？']
+  3 sentences  0.71s ['這副眼鏡真的完全不需要連網就能運作嗎？', '如果網路斷線了，字幕功能還會正常顯示嗎？', '完全離線運作對系統效能有影響嗎？']
+  10 sentences 0.78s ['這副眼鏡真的不需要連網就能運作嗎？', '如果完全離線，語音辨識的準確度會受什麼影響？', '除了離線，還有什麼功能是特別強調的？']
+  10 + marked  0.78s ['這副眼鏡真的完全不需要連網就能運作嗎？', '如果斷網了，字幕功能還會正常顯示嗎？', '離線模式下的語音辨識準確度會變差嗎？']
+
+* 太重怎麼解 | about: 他們最常反映的問題是鏡框太重。
+  1 sentence   0.51s ['鏡框太重可以怎麼解決？', '有沒有更輕的材質可以替代？', '調整結構能減輕重量嗎？']
+  3 sentences  0.61s ['鏡框太重具體是指哪一部分太重？', '有什麼方法可以減輕鏡框的重量？', '減輕重量後對鏡片的穩定性有影響嗎？']
+  10 sentences 0.59s ['鏡框太重具體有多重？', '有什麼方法可以減輕鏡框的重量？', '使用者對重量問題的具體反饋是什麼？']
+  10 + marked  0.58s ['鏡框太重可以怎麼解決？', '有沒有辦法減輕鏡框的重量？', '使用者對重量問題的具體反饋是什麼？']
+
+* what about taiwanese | about: 目前支援中文跟英文，台語還在做。
+  1 sentence   0.57s ['Is Taiwanese language support coming soon?', 'Will the Taiwanese version be added to the current list?', 'What is the current status of the Taiwanese translation?']
+  3 sentences  0.64s ['When will the Taiwanese language support be fully released?', 'Is the production delay affecting the timeline for the Taiwanese version?', 'Will the Taiwanese version be available alongside the English version?']
+  10 sentences 0.67s ['Is Taiwanese language support planned for the next release?', 'When do you expect to launch Taiwanese language support?', 'Will the Taiwanese language model be optimized for the edge device?']
+  10 + marked  0.66s ['Is Taiwanese language support coming in the next update?', 'Will the Taiwanese language be added before mass production?', 'Are there any plans to support more dialects soon?']
+
+* 40ms 怎麼量的 | about: 從講話到字幕出現的 latency 大概是四十毫秒。
+  1 sentence   0.68s ['是用什麼工具或方法測出這四十毫秒的？', '這個時間是包含所有處理步驟的總和嗎？', '如果字幕出現更慢，會造成什麼問題？']
+  3 sentences  0.80s ['這四十毫秒是從說話開始到字幕完全顯示的總時間嗎？', '這個延遲是包含語音辨識、翻譯和字幕渲染的總和嗎？', '測試時是在什麼硬體環境下測得的？']
+  10 sentences 0.81s ['四十毫秒是從說話開始到字幕出現的總時間嗎？', '這個延遲是包含語音辨識和字幕渲染的總和嗎？', '測試時是用什麼設備或方法測得的？']
+  10 + marked  0.72s ['40 毫秒的延遲是怎麼測量的？', '這個延遲數據包含所有處理步驟嗎？', '測試環境和實際使用時的延遲一樣嗎？']
+
+* n=12 夠嗎 | about: 我們找了十二位聽障的使用者來試用。
+  1 sentence   0.61s ['十二位聽障使用者樣本夠嗎？', '樣本數是否足以代表整體聽障族群？', '需要更多使用者才能確保結果有效嗎？']
+  3 sentences  0.63s ['十二位聽障使用者的樣本數夠嗎？', '如果樣本數太少，結果會有代表性嗎？', '需要增加更多使用者來驗證嗎？']
+  10 sentences 0.78s ['十二位聽障使用者的樣本數夠嗎？', '這個樣本數能代表所有聽障使用者的需求嗎？', '如果樣本數太少，後續的數據會可靠嗎？']
+  10 + marked  0.56s ['十二位聽障使用者樣本夠嗎？', '樣本數夠嗎？', '十二人夠不夠？']
+
+* 續航 | about: 電池可以連續用大約三個小時。
+  1 sentence   0.66s ['這個三小時的續航時間是怎麼測的？', '在什麼使用情境下能達到三個小時？', '實際使用中電池真的能撐到三小時嗎？']
+  3 sentences  0.76s ['電池真的能連續使用三個小時嗎？', '在實際使用時，電池續航時間會比測試時短嗎？', '如果電池續航時間不足，會影響聽障使用者的體驗嗎？']
+  10 sentences 0.87s ['三個小時的續航時間是基於什麼使用情境測得的？', '如果同時開啟降噪和語音辨識，電池消耗會增加嗎？', '使用者反映鏡框太重，這是否影響了佩戴舒適度？']
+  10 + marked  0.75s ['三個小時的續航時間是怎麼測的？', '如果連續看字幕，電池真的能撐到三個小時嗎？', '如果要更長時間使用，需要換電池嗎？']
+
+* 多少錢 什麼時候買得到 | about: 預計明年第二季會開始小量生產。
+  1 sentence   0.47s ['預計什麼時候能買到？', '小量生產時價格會是多少？', '什麼時候會開始正式販售？']
+  3 sentences  0.46s ['這個產品大概要多少錢？', '預計什麼時候才能買到？', '現在可以先預購嗎？']
+  10 sentences 0.59s ['這款即時字幕眼鏡的售價是多少？', '預計什麼時候可以開始購買？', '目前是否有預購或等待名單？']
+  10 + marked  0.56s ['預計什麼時候能買到這款眼鏡？', '這款眼鏡的價格大概是多少？', '小量生產時會有折扣嗎？']
+
+* 吵的地方可以用嗎 | about: 麥克風收到聲音以後會先做降噪。
+  1 sentence   0.64s ['在很吵的地方還能用嗎？', '降噪功能在嘈雜環境下還有效嗎？', '如果背景噪音很大，麥克風還能正常收音嗎？']
+  3 sentences  0.65s ['在很吵的地方還能用嗎？', '降噪功能在嘈雜環境下有效嗎？', '邊緣運算和量化處理能抵擋噪音干擾嗎？']
+  10 sentences 0.73s ['在很吵的地方，降噪效果還有效嗎？', '如果環境噪音很大，字幕能準確出現嗎？', '使用者在嘈雜環境下使用時，體驗如何？']
+  10 + marked  0.64s ['在很吵的地方也能用嗎？', '如果環境噪音很大，字幕還準確嗎？', '降噪功能在嘈雜場所的效果如何？']
+
+* iOS? | about: We logged screen time for four weeks on Android phones only.
+  1 sentence   0.64s ['Did you test the same screen time metrics on iOS devices?', 'Will the results be different if we include iPhones?', 'Is the data valid for non-Android users?']
+  3 sentences  0.58s ['Did the study include any iOS devices?', 'Would the results be different if we tested on iPhones?', 'Why were Android phones the only ones used?']
+  10 sentences 0.61s ['Did we test these methods on iPhones as well?', 'Would the results be different on iOS devices?', 'Why did we exclude iOS phones from the study?']
+  10 + marked  0.62s ['Did we test this on iPhones as well?', 'Will the results apply to iOS users?', 'Should we run a separate study for Apple devices?']
+
+* wears off, habituation? | about: Interestingly, the effect of the delay faded after the third week.
+  1 sentence   0.61s ['Does the effect of the delay actually wear off over time?', 'Could this be a case of habituation?', 'Is the fading effect consistent across all users?']
+  3 sentences  0.74s ['Does the reminder effect simply wear off over time?', 'Could this be a case of habituation where users get used to it?', 'Why did so many participants switch devices instead of ignoring the reminder?']
+  10 sentences 0.73s ['Does the effectiveness of the delay strategy fade over time?', 'Is this effect due to habituation or something else?', 'Why did participants switch to another device instead of changing their behavior?']
+  10 + marked  0.76s ['Does the effectiveness of the delay strategy diminish over time?', 'Could this be a case of habituation where users get used to the interruption?', 'Why did the impact fade specifically after the third week?']
+
+* 10s how chosen | about: The second group had to wait ten seconds before the app opened.
+  1 sentence   0.63s ['Why was exactly ten seconds chosen for the wait time?', 'Is the ten-second delay based on user testing data?', 'Could a shorter wait time improve the user experience?']
+  3 sentences  0.65s ['Why was ten seconds specifically chosen for the second group?', 'Is there a technical reason for the ten-second delay?', 'Could a shorter or longer delay have been tested instead?']
+  10 sentences 0.78s ['Why was a ten-second delay specifically chosen for the second group?', 'Could a shorter or longer delay have produced better results?', 'Was the ten-second threshold based on user testing or a standard metric?']
+  10 + marked  0.74s ['Why was ten seconds specifically chosen for the delay?', 'Was the ten-second duration based on user testing or a standard?', 'Could a shorter or longer delay have produced better results?']
+
+* displacement to ipad | about: Many participants said they simply switched to another device.
+  1 sentence   0.58s ['Did they switch to an iPad specifically?', 'How many people moved to an iPad instead?', 'Is the iPad the only device they switched to?']
+  3 sentences  0.68s ['Did participants switch to an iPad instead of the original device?', 'Is the iPad the specific device they moved to?', 'How many people switched to an iPad compared to other devices?']
+  10 sentences 0.70s ['Did the participants switch to an iPad instead of an Android phone?', 'Would the delay effect work on iOS devices?', 'Is the iPad a better candidate for the friction experiment?']
+  10 + marked  0.70s ['Did participants switch to an iPad instead of their Android phone?', 'Why did so many users move to a different device?', 'Was the iPad the only alternative device they used?']
+
+* 為什麼提醒沒用 | about: The reminder had no significant effect.
+  1 sentence   0.55s ['為什麼這個提醒沒有產生顯著效果？', '提醒的時機或內容是否不夠吸引人？', '使用者是否忽略了這個提醒？']
+  3 sentences  0.61s ['為什麼提醒組沒有產生顯著效果？', '為什麼延遲組的效果在第三週後就消失了？', '兩者之間的效果差異是怎樣的？']
+  10 sentences 0.70s ['為什麼提醒功能沒有產生顯著效果？', '為什麼延遲組的效果在第三週後就消失了？', '為什麼很多人選擇換用其他裝置而不是遵守提醒？']
+  10 + marked  0.64s ['為什麼提醒功能沒有產生顯著效果？', '是不是因為使用者只是換了手機而不是真的戒了？', '摩擦力比提醒更有效的原因是什麼？']
+
+* effect size | about: The delay group cut their use by about twenty percent.
+  1 sentence   0.63s ['Is a twenty percent reduction considered a large effect size?', 'How does this percentage compare to the control group?', 'What is the statistical significance of this twenty percent drop?']
+  3 sentences  0.68s ['How large was the actual effect size of the delay group?', 'Was the effect size of the reminder group statistically significant?', 'What is the ratio of the effect size between the two groups?']
+  10 sentences 0.64s ['What was the magnitude of the twenty percent reduction?', 'How does this effect size compare to other behavioral interventions?', 'Is a twenty percent drop considered a statistically significant impact?']
+  10 + marked  0.68s ['Is a twenty percent reduction considered a large effect size?', 'How does this effect size compare to other behavioral interventions?', 'Is the effect size statistically significant or just a trend?']
+
+* control 沒有 placebo | about: The control group saw nothing.
+  1 sentence   0.67s ['控制組真的完全沒有收到安慰劑嗎？', '如果控制組什麼都沒有，他們會知道自己在控制組嗎？', '為什麼控制組沒有給予任何形式的安慰劑？']
+  3 sentences  0.58s ['控制組真的什麼都沒有看到嗎？', '為什麼只針對 Android 手機進行測試？', '四週的螢幕時間記錄是否足夠？']
+  10 sentences 0.68s ['控制組真的沒有收到任何干擾嗎？', '為什麼只選用了 Android 手機進行測試？', '如果控制組也看到提醒，結果會不一樣嗎？']
+  10 + marked  0.74s ['控制組真的完全沒有看到任何提示嗎？', '有沒有可能他們只是不知道自己在被觀察？', '如果控制組也收到了一個無害的訊息，結果會不一樣嗎？']
+
+* beta schedule 多長 | about: KL 前面的 beta 我們是從零慢慢加上去的。
+  1 sentence   0.65s ['這個 beta 階段預計要持續多久？', '我們打算在多久內完成所有功能的 rollout？', '從零開始加載 beta 功能需要多長時間？']
+  3 sentences  0.77s ['beta 是慢慢加上去的，具體要加多久？', 'beta 從零開始，最後會加到多少？', 'beta 的調整過程對模型收斂有幫助嗎？']
+  10 sentences 0.91s ['beta 係從零加到一，總共加咗幾長時間？', '係幾多個 epoch 或者幾多個步驟之後 beta 先達到一？', 'beta 係幾快加到一？']
+  10 + marked  0.71s ['beta 係慢慢加到幾多先停？', '係幾多時間範圍內慢慢加 beta？', '係幾多個 epoch 慢慢加 beta？']
+
+* posterior collapse | about: 如果一開始就設成一，latent 會整個塌掉。
+  1 sentence   0.63s ['What happens to the model if the prior is set too high?', 'Why does a high prior cause posterior collapse?', 'How does the prior influence the latent space distribution?']
+  3 sentences  0.77s ['Why did the latent space collapse when we started with a prior of 1?', 'How does the shallow CNN decoder contribute to this issue?', 'What is the relationship between the KL prior and posterior collapse in this model?']
+  10 sentences 0.72s ['Why did the latent space collapse when beta was set to one initially?', 'How does the beta schedule prevent posterior collapse?', 'What role does the shallow CNN decoder play in avoiding collapse?']
+  10 + marked  0.77s ['What happens to the latent space if the beta is set to one from the start?', 'Why does setting beta to one initially cause posterior collapse?', 'How does the gradual increase of beta prevent latent collapse?']
+
+* 錯誤率還是高 | about: 我們的 CER 從十八降到十一。
+  1 sentence   0.82s ['雖然 CER 降到了十一，但這個錯誤率還算高嗎？', '從十八降到十一，這個改善幅度夠不夠好？', '在實際應用中，CER 為十一時會遇到什麼問題？']
+  3 sentences  0.65s ['為什麼在有背景音樂時錯誤率仍然很高？', '降低背景音樂干擾對準確率有幫助嗎？', '目前的模型是否適合處理複雜的語音環境？']
+  10 sentences 0.67s ['背景音樂會讓錯誤率大幅上升嗎？', 'CER 降到十一是否已經達到可接受水準？', '是否有針對背景音樂的額外優化計畫？']
+  10 + marked  0.86s ['雖然 CER 降到了十一，但在有背景音樂時錯誤率是否仍然很高？', '從十八降到十一的改善幅度是否已經足夠應用？', '在複雜的語境下，目前的錯誤率是否還能接受？']
+
+* kappa? | about: 標註是請三位老師做的，不一致的地方用投票決定。
+  1 sentence   0.63s ['Is there a specific kappa threshold we should aim for?', 'How do we handle disagreements if the vote is tied?', 'Should we calculate the kappa statistic for the final results?']
+  3 sentences  0.58s ['What is the Kappa statistic for the annotations?', 'How consistent were the three teachers in their labeling?', 'Did the voting process significantly reduce annotation disagreement?']
+  10 sentences 0.72s ['What is the value of the beta parameter for KL divergence?', 'Is the beta parameter fixed or does it change during training?', "How does the beta parameter affect the model's performance?"]
+  10 + marked  0.71s ['Did they calculate the Kappa statistic to measure agreement?', 'Was Kappa used to decide which annotations to keep?', 'How did they quantify the disagreement between the three annotators?']
+
+* noise robustness | about: 但是在有背景音樂的時候還是會錯很多。
+  1 sentence   0.58s ['How does background music affect recognition accuracy?', 'Is the system robust enough to handle noisy environments?', 'What specific types of background music cause the most errors?']
+  3 sentences  0.59s ['How does background music affect the CER score?', 'What specific noise conditions cause the most errors?', 'Will the code and model updates improve noise robustness?']
+  10 sentences 0.55s ['How does the model handle background noise?', 'Why does performance drop significantly with music?', 'What specific noise conditions were tested?']
+  10 + marked  0.69s ['How does the model perform when background noise is present?', 'What specific types of background noise cause the most errors?', 'Are there plans to improve robustness against noisy environments?']
+
+* open source 嗎 | about: 程式碼跟模型下個月會放到 GitHub 上。
+  1 sentence   0.50s ['程式碼會完全公開嗎？', '模型權重也會一起開放嗎？', '開放給誰使用呢？']
+  3 sentences  0.68s ['程式碼下個月會放到 GitHub 上，代表會開放源碼嗎？', '模型部分也會一起公開嗎？', '除了程式碼，其他資源會公開嗎？']
+  10 sentences 0.73s ['下個月發布的程式碼和模型是會完全公開嗎？', '除了 GitHub，還有其他公開渠道嗎？', '公開時會包含所有訓練細節和數據嗎？']
+  10 + marked  0.69s ['程式碼和模型真的會開放給大眾使用嗎？', '除了 GitHub，還有其他發布平台嗎？', '開放後大家可以直接用他們的模型嗎？']
+
+* decoder 為什麼這麼小 | about: Decoder 是用很淺的三層 CNN。
+  1 sentence   0.72s ['為什麼解碼器只用了這麼淺的三層 CNN？', '這麼小的解碼器會導致輸出品質不夠嗎？', '是不是因為數據量不大所以不需要太深的結構？']
+  3 sentences  0.68s ['為什麼 decoder 只用了這麼淺的三層 CNN？', '如果增加 decoder 的層數會發生什麼問題？', '淺層架構是為了避免什麼風險而設計的？']
+  10 sentences 0.75s ['為什麼 Decoder 只用了三層淺層 CNN？', '淺層結構是為了避免過擬合還是加速訓練？', '這樣的設計對最終的 CER 提升有幫助嗎？']
+  10 + marked  0.76s ['為什麼 Decoder 只用了三層這麼淺的結構？', '這麼淺的 CNN 對模型效果有影響嗎？', '用淺層 CNN 是為了避免過擬合嗎？']
+
+* 客語腔調有分嗎 | about: 資料集是我們自己錄的，總共四百個小時的客語。
+  1 sentence   0.69s ['資料集裡的客語腔調有區分不同地區嗎？', '錄製時是否包含了不同年齡層的腔調？', '資料集中有沒有標註說話者的方言差異？']
+  3 sentences  0.74s ['資料集中是否包含了不同腔調的客語？', '標註老師在處理腔調差異時有做特別區分嗎？', '模型能分辨出不同的客語腔調嗎？']
+  10 sentences 0.72s ['標註時有沒有區分不同的客語腔調？', '模型是否學會了不同腔調的差異？', '背景音樂造成的錯誤是否與腔調混淆有關？']
+  10 + marked  0.82s ['資料集裡的客語腔調有區分不同地區嗎？', '標註老師在處理不同腔調時有遇到困難嗎？', '模型是否學會了所有客語腔調的差異？']

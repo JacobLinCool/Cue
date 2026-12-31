@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>app.cue.CueNotes</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>en</string><string>zh-Hant</string></array>
+<key>CFBundleName</key><string>Cue</string>
+<key>CFBundleIconFile</key><string>Cue.icns</string>
+<key>CFBundleExecutable</key><string>cue-notes</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.6.0</string>
+<key>CFBundleVersion</key><string>6</string>
+<key>NSMicrophoneUsageDescription</key><string>Cue transcribes and records the microphone you choose. With cloud transcription, the sound is sent to the service you set up.</string>
+<key>NSAudioCaptureUsageDescription</key><string>Cue transcribes and records the sound this computer plays. With cloud transcription, the sound is sent to the service you set up.</string>
+</dict></plist>
